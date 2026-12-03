@@ -5,10 +5,10 @@
 #include <cstddef> // std::size_t
 #include <vector>
 
-#include "order.hpp"
-#include "common/types.hpp"
+#include "lob/book/order.hpp"
+#include "lob/common/types.hpp"
 
-namespace exchange {
+namespace lob {
     
 // 订单薄快照 snap，每个价位一行
 // print 输出， 单元测试，对拍比较

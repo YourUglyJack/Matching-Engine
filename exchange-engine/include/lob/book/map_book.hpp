@@ -36,13 +36,14 @@
 #include <vector>
 #include <limits>
 
-#include "book/order.hpp"
-#include "common/types.hpp"
-#include "book/snapshot.hpp"
+#include "lob/book/order.hpp"
+#include "lob/book/price_level.hpp"
+#include "lob/common/types.hpp"
+#include "lob/book/snapshot.hpp"
 
 // hpp 在定义 数据结构和接口，没有具体实现
 
-namespace exchange {
+namespace lob {
 
 class OrderBook {
 public:
@@ -74,7 +75,7 @@ public:
 
     // ------------- 只读查询 ----------------------------
     // FOK 预检查
-    Qty fillable_qty(Side taker_side, Price limit, Qty nned) const;
+    Qty fillable_qty(Side taker_side, Price limit, Qty need) const;
     const Order* find(OrderId id) const;
 
     std::optional<Price> best_bid() const; // 返回 Price 或者 没有 Price, 因为可能没有买单 std::nullopt

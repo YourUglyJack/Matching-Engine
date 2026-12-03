@@ -10,10 +10,10 @@
 #include <gtest/gtest.h>
 #include <vector>
 
-#include "engine/matching_engine.hpp"
-#include "testing/recording_listener.hpp"
+#include "lob/engine/matching_engine.hpp"
+#include "lob/testing/recording_listener.hpp"
 
-namespace exchange::test {
+namespace lob::test {
 using testing::Event;
 using testing::RecordingListener;
 

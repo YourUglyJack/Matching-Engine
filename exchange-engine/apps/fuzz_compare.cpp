@@ -7,14 +7,15 @@
 #include <string>
 #include <vector>
 
-#include "engine/matching_engine.hpp"
-#include "testing/recording_listener.hpp"
-#include "testing/reference_engine.hpp"
+#include "lob/engine/matching_engine.hpp"
+#include "lob/testing/l2_rebuilder.hpp"
+#include "lob/testing/recording_listener.hpp"
+#include "lob/testing/reference_engine.hpp"
 
 namespace {
 
-using namespace exchange;
-using namespace exchange::testing;
+using namespace lob;
+using namespace lob::testing;
 
 const SymbolConfig kSymA{1, "A", 1, 1};
 const SymbolConfig kSymB{2, "B", 5, 10};
@@ -43,6 +44,9 @@ std::string to_command(const Request& req) {
     return os.str();
 }
 
+// 把 engine 的事件整理成可以和 ref 比较的格式
+// 把 seq = ts_ns = 0
+// 三种事件: Trade, ExecReport, BookUpdate; 此处会过滤 BookUpdate
 std::vector<ReferenceEngine::Out> strip(const std::vector<Event>& evs) {
     std::vector<ReferenceEngine::Out> out;
     for (const Event& ev : evs) {
@@ -85,6 +89,7 @@ public:
             ref_.add_symbol(kSymB);
         }
     
+    // 拿一个 req 对拍一次
     std::string step(const Request& req) {
         rec_.clear(); // 清空上一个 req 触发的 events
         // 两个 engine 处理 同一个 req
@@ -104,17 +109,26 @@ public:
         const auto got = strip(rec_.events());
         if (got != want) {
             print_out("MatchingEngine", got);
-            print_out("ReferenceEngine", got);
+            print_out("ReferenceEngine", want);
             return "event stream differs";
         }
 
-        // TODO BookUpdate
+        // 用原始 BookUpdate 更新重建盘口。
+        for (const auto& event : rec_.events()) {
+            if (const auto* update = std::get_if<BookUpdate>(&event)) {
+                l2_.apply(*update);
+            }
+        }
 
         // snapshot
         for (SymbolId s : {kSymA.id, kSymB.id}) {
             const BookSnapshot snap = engine_.book(s)->snapshot();
             if (snap != ref_.snapshot(s)) {
                 return "snapshot differs (symbol " + std::to_string(s) + ")";
+            }
+            if (l2_.bids(s) != L2Rebuilder::project(snap.bids) ||
+                l2_.asks(s) != L2Rebuilder::project(snap.asks)) {
+                return "L2 rebuilt from BookUpdate differs (symbol " + std::to_string(s) + ")";
             }
         }
 
@@ -126,8 +140,7 @@ private:
     RecordingListener rec_;
     MatchingEngine engine_;
     ReferenceEngine ref_;
+    L2Rebuilder l2_;
     OrderId next_id_ = 1;
-
-
 };
 }

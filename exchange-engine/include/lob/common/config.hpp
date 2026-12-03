@@ -2,9 +2,9 @@
 
 #include <string>
 
-#include "common/types.hpp"
+#include "lob/common/types.hpp"
 
-namespace exchange {
+namespace lob {
     // tick_size: 最小变动价格，价格必须是 tick_size 的整数倍
     // lot_size: 最小交易单位，数量是 lot_size 的 整数倍，eg A股 是 100股 一手，买不了 150股
 

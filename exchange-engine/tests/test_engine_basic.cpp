@@ -1,8 +1,8 @@
 #include "engine_fixture.hpp"
-#include "testing/reference_engine.hpp"
+#include "lob/testing/reference_engine.hpp"
 
-using namespace exchange;
-using namespace exchange::test;
+using namespace lob;
+using namespace lob::test;
 // ---------------------------------------------------------------------------
 // v1 回归
 // ---------------------------------------------------------------------------
@@ -167,7 +167,7 @@ TEST_F(EngineTest, AddSymbolRejectsDuplicateAndBadConfig) {
 }
 
 TEST_F(EngineTest, ReferenceRegistrationRejectsInvalidConfigWithoutReservingSymbol) {
-    exchange::testing::ReferenceEngine ref;
+    lob::testing::ReferenceEngine ref;
     for (const SymbolConfig& cfg : {
         SymbolConfig{2, "zero-tick", 0, 1},
         SymbolConfig{2, "negative-tick", -1, 1},
@@ -183,7 +183,7 @@ TEST_F(EngineTest, ReferenceRegistrationRejectsInvalidConfigWithoutReservingSymb
 }
 
 TEST_F(EngineTest, ReferenceDuplicateRegistrationKeepsConfigurationAndOrders) {
-    exchange::testing::ReferenceEngine ref;
+    lob::testing::ReferenceEngine ref;
     ASSERT_TRUE(ref.add_symbol(SymbolConfig{AAA, "AAA", 1, 1}));
     rest(1, Side::Sell, 100, 5);
     ref.handle(NewOrder{1, AAA, Side::Sell, OrderType::Limit, TimeInForce::GTC, 100, 5});

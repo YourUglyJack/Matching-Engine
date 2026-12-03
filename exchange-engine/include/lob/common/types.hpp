@@ -12,7 +12,7 @@
 
 
 // 价格用 tick 表示，拒绝 double 避免 浮点数误差
-namespace exchange {
+namespace lob {
     // 提高可读性， 也方便后续优化时修改类型
     // 不过 using 只是 alias，strong type 还是 struct 比较好
     using Price = std::int64_t;

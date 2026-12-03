@@ -19,9 +19,9 @@
 #include <cstdint>
 #include <ostream>
 
-#include "common/types.hpp"
+#include "lob/common/types.hpp"
 
-namespace exchange {
+namespace lob {
 // =======================
 // ExecType 执行回报描述的事件
 // =======================

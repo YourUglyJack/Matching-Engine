@@ -11,12 +11,12 @@
 #include <variant>
 #include <vector>
 
-#include "book/snapshot.hpp"
-#include "common/config.hpp"
-#include "engine/events.hpp"
-#include "engine/requests.hpp"
+#include "lob/book/snapshot.hpp"
+#include "lob/common/config.hpp"
+#include "lob/engine/events.hpp"
+#include "lob/engine/requests.hpp"
 
-namespace exchange::testing {
+namespace lob::testing {
 
 class ReferenceEngine {
 public:

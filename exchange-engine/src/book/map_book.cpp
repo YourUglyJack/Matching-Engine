@@ -5,16 +5,16 @@
 #include <string>
 #include <vector>
 
-#include "book/map_orderbook.hpp"
+#include "lob/book/map_book.hpp"
 
-namespace exchange {
+namespace lob {
 
 #ifndef NDEBUG
 #define LOB_CHECK_INVARIANTS() \
     do { \
         std::string lob_why_; \
         if (!check_invariants(&lob_why_)) { \
-            std::cerr << "[exchange] invariant violated: " << lob_why_ << "\n"; \
+            std::cerr << "[lob] invariant violated: " << lob_why_ << "\n"; \
             std::abort(); \
         } \
     } while (0)
