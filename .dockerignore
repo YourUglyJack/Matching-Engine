@@ -1,0 +1,4 @@
+# 构建镜像只需要 Dockerfile；整个源码目录在运行时挂载。
+# 不向构建上下文发送 Git 数据、压缩包和 Mac/Linux 编译产物。
+*
+!Dockerfile

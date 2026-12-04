@@ -1,0 +1,27 @@
+services:
+  exchange:
+    # 开发镜像由根目录 Dockerfile 构建，编译依赖会缓存到镜像层。
+    image: exchange-dev:22.04
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # 构建阶段通过宿主机的 HTTP 代理下载依赖，不依赖容器继承 Mac 的代理设置。
+      # 默认端口为 15236；可用 EXCHANGE_BUILD_PROXY 覆盖地址，显式设为空则禁用代理。
+      # 同时提供大小写形式，兼容 apt-get 等工具；这些参数不写入运行时 environment。
+      args:
+        HTTP_PROXY: "${EXCHANGE_BUILD_PROXY-http://host.docker.internal:15236}"
+        HTTPS_PROXY: "${EXCHANGE_BUILD_PROXY-http://host.docker.internal:15236}"
+        http_proxy: "${EXCHANGE_BUILD_PROXY-http://host.docker.internal:15236}"
+        https_proxy: "${EXCHANGE_BUILD_PROXY-http://host.docker.internal:15236}"
+
+    # 挂载整个仓库，容器中同时可以访问 exchange-engine 和 learning-pack。
+    # Linux 构建请使用 build-linux-* 目录，避免复用 Mac 的 CMake 缓存。
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+
+    # 保持开发容器运行，之后通过 docker compose exec exchange bash 进入。
+    init: true
+    stdin_open: true
+    tty: true
+    command: ["sleep", "infinity"]
