@@ -45,7 +45,7 @@ public:
 
         T* p = free_.back();
         free_.pop_back();
-        LOB_UNPOISON(p, sizeof T);
+        LOB_UNPOISON(p, sizeof(T));
         ++live_;
         return p;
     }
@@ -53,8 +53,8 @@ public:
     void release(T* p) noexcept {
         assert(p!=nullptr && live_ > 0);
         
-        LOB_POISON(p, sizeof T);
-        free.push_back(p);
+        LOB_POISON(p, sizeof(T));
+        free_.push_back(p);
         --live_;
     }
 
@@ -76,7 +76,7 @@ private:
         // free_: [ &base[3], &base[2], &base[1], &base[0] ]
         for (std::size_t i = n; i-- > 0;) {
             free_.push_back(base + i);
-            LOB_POISON(base + i, sizeof T);
+            LOB_POISON(base + i, sizeof(T));
         }
         ++grow_count_;
     }
