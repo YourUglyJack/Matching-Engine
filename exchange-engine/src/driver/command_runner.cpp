@@ -7,8 +7,8 @@
 #include <vector>
 #include <unordered_map>
 
-#include "lob/driver/command_runner.hpp"
-#include "lob/engine/matching_engine.hpp"
+#include "driver/command_runner.hpp"
+#include "engine/matching_engine.hpp"
 
 namespace lob {
 

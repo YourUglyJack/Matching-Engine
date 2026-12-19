@@ -17,11 +17,11 @@
 #include <unordered_map>
 #include <vector>
 
-#include "lob/book/map_book.hpp"
-#include "lob/common/config.hpp"
-#include "lob/engine/events.hpp"
-#include "lob/engine/requests.hpp"
-#include "lob/engine/listener.hpp"
+#include "book/map_book.hpp"
+#include "common/config.hpp"
+#include "engine/events.hpp"
+#include "engine/requests.hpp"
+#include "engine/listener.hpp"
 
 namespace lob {
 

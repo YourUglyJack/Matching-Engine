@@ -1,5 +1,5 @@
 #include "engine_fixture.hpp"
-#include "lob/testing/reference_engine.hpp"
+#include "testing/reference_engine.hpp"
 
 using namespace lob;
 using namespace lob::test;

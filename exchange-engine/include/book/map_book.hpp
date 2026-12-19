@@ -36,10 +36,10 @@
 #include <vector>
 #include <limits>
 
-#include "lob/book/order.hpp"
-#include "lob/book/price_level.hpp"
-#include "lob/common/types.hpp"
-#include "lob/book/snapshot.hpp"
+#include "book/order.hpp"
+#include "book/price_level.hpp"
+#include "common/types.hpp"
+#include "book/snapshot.hpp"
 
 // hpp 在定义 数据结构和接口，没有具体实现
 

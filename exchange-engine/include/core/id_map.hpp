@@ -6,7 +6,7 @@
 #include <stdexcept>
 #include <vector>
 
-#include "lob/common/types.hpp"
+#include "common/types.hpp"
 
 namespace lob
 {

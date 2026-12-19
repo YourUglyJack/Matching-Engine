@@ -5,7 +5,7 @@
 #include <istream>
 #include <ostream>
 
-#include "lob/book/map_book.hpp"
+#include "book/map_book.hpp"
 
 namespace lob {
 

@@ -5,8 +5,8 @@
 #include <cstddef> // std::size_t
 #include <vector>
 
-#include "lob/book/order.hpp"
-#include "lob/common/types.hpp"
+#include "book/order.hpp"
+#include "common/types.hpp"
 
 namespace lob {
     

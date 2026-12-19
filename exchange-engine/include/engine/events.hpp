@@ -19,7 +19,7 @@
 #include <cstdint>
 #include <ostream>
 
-#include "lob/common/types.hpp"
+#include "common/types.hpp"
 
 namespace lob {
 // =======================

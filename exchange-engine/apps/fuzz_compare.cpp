@@ -7,10 +7,10 @@
 #include <string>
 #include <vector>
 
-#include "lob/engine/matching_engine.hpp"
-#include "lob/testing/l2_rebuilder.hpp"
-#include "lob/testing/recording_listener.hpp"
-#include "lob/testing/reference_engine.hpp"
+#include "engine/matching_engine.hpp"
+#include "testing/l2_rebuilder.hpp"
+#include "testing/recording_listener.hpp"
+#include "testing/reference_engine.hpp"
 
 namespace {
 

@@ -10,8 +10,8 @@
 #include <gtest/gtest.h>
 #include <vector>
 
-#include "lob/engine/matching_engine.hpp"
-#include "lob/testing/recording_listener.hpp"
+#include "engine/matching_engine.hpp"
+#include "testing/recording_listener.hpp"
 
 namespace lob::test {
 using testing::Event;

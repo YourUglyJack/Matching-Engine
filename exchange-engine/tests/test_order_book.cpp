@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
 #include <vector>
 
-#include "lob/book/map_book.hpp"
+#include "book/map_book.hpp"
 
 using namespace lob;
 

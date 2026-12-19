@@ -5,8 +5,8 @@
 #include <utility>
 #include <vector>
 
-#include "lob/book/snapshot.hpp"
-#include "lob/engine/events.hpp"
+#include "book/snapshot.hpp"
+#include "engine/events.hpp"
 
 namespace lob::testing {
 

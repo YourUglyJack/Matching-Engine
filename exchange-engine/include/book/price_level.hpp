@@ -3,7 +3,7 @@
 
 #include <list>
 
-#include "lob/book/order.hpp"
+#include "book/order.hpp"
 
 namespace lob {
 

@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-#include "lob/book/map_book.hpp"
+#include "book/map_book.hpp"
 
 namespace lob {
 

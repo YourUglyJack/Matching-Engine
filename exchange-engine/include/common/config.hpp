@@ -2,7 +2,7 @@
 
 #include <string>
 
-#include "lob/common/types.hpp"
+#include "common/types.hpp"
 
 namespace lob {
     // tick_size: 最小变动价格，价格必须是 tick_size 的整数倍

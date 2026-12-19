@@ -11,10 +11,10 @@
 #include <variant>
 #include <vector>
 
-#include "lob/book/snapshot.hpp"
-#include "lob/common/config.hpp"
-#include "lob/engine/events.hpp"
-#include "lob/engine/requests.hpp"
+#include "book/snapshot.hpp"
+#include "common/config.hpp"
+#include "engine/events.hpp"
+#include "engine/requests.hpp"
 
 namespace lob::testing {
 
