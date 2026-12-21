@@ -9,10 +9,12 @@ namespace lob {
     // lot_size: 最小交易单位，数量是 lot_size 的 整数倍，eg A股 是 100股 一手，买不了 150股
 
 struct SymbolConfig {
-    SymbolId id;
-    std::string name; // 只在配置和显示的时候用
-    Price tick_size;
-    Qty lot_size;
+    SymbolId id = 0;
+    std::string name;         // 只在配置和显示的时候用
+    Price tick_size = 1;
+    Qty lot_size = 1;
+    Price min_price = 0;       // [v3 新增] 价格带下界
+    Price max_price = 100'000; // [v3 新增] 价格带上界（默认 10 万档）
 };
 
 }

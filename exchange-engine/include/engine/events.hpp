@@ -45,6 +45,7 @@ enum class RejectReason : std::uint8_t {
     InvalidQty,  // qty <= 0
     InvalidPrice,  // 限价单 价格 <= 0
     BadTickSize, // 价格不是 tick_size 的整数倍，不符合交易规则
+    PriceOutOfRange,
     BadLotSize, // 下单量 不是 lot_size 的整数倍
     InvalidTif, // market + GTC 不存在这种组合
     NoChange,
@@ -73,6 +74,7 @@ constexpr const char* to_string(RejectReason r) noexcept {
         case RejectReason::InvalidQty: return "InvalidQty";
         case RejectReason::InvalidPrice: return "InvalidPrice";
         case RejectReason::BadTickSize: return "BadTickSize";
+        case RejectReason::PriceOutOfRange: return "PriceOutOfRange";
         case RejectReason::BadLotSize: return "BadLotSize";
         case RejectReason::InvalidTif: return "InvalidTif";
         case RejectReason::NoChange: return "NoChange";
