@@ -10,7 +10,6 @@
 
 namespace lob
 {
-
     // 将活跃订单的 ID 映射到外部拥有的订单对象。
     // 调用方负责在回收订单对象之前删除对应的索引。
     template <class T>
