@@ -3,12 +3,16 @@
 #pragma once
 
 #include <cstddef> // std::size_t
+#include <limits>
+#include <ostream>
 #include <vector>
 
 #include "book/order.hpp"
 #include "common/types.hpp"
 
 namespace lob {
+
+inline constexpr std::size_t kAllLevels = std::numeric_limits<std::size_t>::max();
     
 // 订单薄快照 snap，每个价位一行
 // print 输出， 单元测试，对拍比较
@@ -33,5 +37,16 @@ inline bool operator==(const BookSnapshot& a, const BookSnapshot& b) {
 
 inline bool operator!=(const BookSnapshot& a, const BookSnapshot& b) {
     return !(a == b);
+}
+
+inline void print_snapshot(std::ostream& os, const BookSnapshot& snap) {
+    os << "ASKS:\n";
+    for (auto it = snap.asks.rbegin(); it != snap.asks.rend(); ++it) {
+        os << "  " << it->price << " : " << it->total_qty << " (" << it->order_count << ")\n";
+    }
+    os << "BIDS:\n";
+    for (const auto& lvl : snap.bids) {
+        os << "  " << lvl.price << " : " << lvl.total_qty << " (" << lvl.order_count << ")\n";
+    }
 }
 }

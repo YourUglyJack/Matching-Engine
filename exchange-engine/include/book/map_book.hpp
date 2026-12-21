@@ -38,6 +38,7 @@
 
 #include "book/order.hpp"
 #include "book/price_level.hpp"
+#include "common/config.hpp"
 #include "common/types.hpp"
 #include "book/snapshot.hpp"
 
@@ -54,6 +55,9 @@ public:
         Order order;
         Qty level_total;
     };
+
+    OrderBook() = default;
+    explicit OrderBook(const SymbolConfig&, std::size_t = 0) {}
     
     // 传入 out，Engine 可以一直用同一个 vector
     // 每次 clear 的时候 把size = 0，已经分配的容量孩子啊，热路径上就不会 频繁 堆分配
@@ -123,6 +127,8 @@ private:
     template <class Levels>
     bool check_side(const Levels& levels, Side side, std::size_t& order_total, std::string* why) const;
 };
+
+using MapBook = OrderBook;
 }
 
 

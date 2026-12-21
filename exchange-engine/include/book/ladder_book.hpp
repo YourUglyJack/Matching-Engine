@@ -5,6 +5,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <ostream>
+#include <string>
 #include <vector>
 
 #include "book/order.hpp"
@@ -181,6 +183,25 @@ public:
         return price_of(asks_.best);
     }
 
+    BookSnapshot snapshot(std::size_t depth = kAllLevels) const {
+        return BookSnapshot{collect(Side::Buy, depth), collect(Side::Sell, depth)};
+    }
+    void print(std::ostream& os, std::size_t depth = kAllLevels) const {
+        print_snapshot(os, snapshot(depth));
+    }
+
+    bool check_invariants(std::string* why = nullptr) const {
+        std::size_t orders = 0;
+        if (!check_side(Side::Buy, orders, why)) return false;
+        if (!check_side(Side::Sell, orders, why)) return false;
+        if (orders != index_.size()) return fail(why, "[I6] index size != orders in book");
+        if (pool_.live() != orders) return fail(why, "[L4] pool live count != orders in book");
+        if (bids_.best >= 0 && asks_.best >= 0 && price_of(bids_.best) >= price_of(asks_.best)) {
+            return fail(why, "[I7] crossed book");
+        }
+        return true;
+    }
+
     // 运行期统计：给 bench_engine 验证“测量期间 0 扩容”
     std::size_t pool_grow_count() const noexcept { return pool_.grow_count(); }
     std::size_t index_rehash_count() const noexcept { return index_.rehash_count(); }
@@ -317,6 +338,67 @@ private:
             // 整个档位被taker完了，清理位图并寻找下一个最优价格
             if (price_level.orders.empty()) on_level_emptied(kMaker, opp, i);
         }
+    }
+
+    std::vector<LevelView> collect(Side s, std::size_t depth) const {
+        const BookSide& bs = side_of(s);
+        std::vector<LevelView> out;
+        for (std::int64_t i = bs.best; i >= 0 && out.size() < depth; i = next_worse(s, bs, i)) {
+            const Level& lvl = bs.levels[static_cast<std::size_t>(i)];
+            out.push_back(LevelView{price_of(i), lvl.total_qty, lvl.orders.size()});
+        }
+        return out;
+    }
+
+    static bool fail(std::string* why, const std::string& msg) {
+        if (why) *why = msg;
+        return false;
+    }
+
+    bool check_side(Side side, std::size_t& orders, std::string* why) const {
+        const BookSide& bs = side_of(side);
+        auto where = [&](std::int64_t i) {
+            return std::string(to_string(side)) + " level " + std::to_string(price_of(i));
+        };
+        std::int64_t best = -1;
+        for (std::int64_t i = 0; i < levels_; ++i) {
+            const Level& lvl = bs.levels[static_cast<std::size_t>(i)];
+            if constexpr (kBitmap) {
+                if (bs.bits.test(static_cast<std::size_t>(i)) == lvl.orders.empty()) {
+                    return fail(why, "[L2] bitmap mismatch at " + where(i));
+                }
+            }
+            if (lvl.orders.empty()) {
+                if (lvl.total_qty != 0) return fail(why, "[I3] empty level with qty at " + where(i));
+                continue;
+            }
+            if (side == Side::Buy) {
+                best = i;
+            } else if (best < 0) {
+                best = i;
+            }
+            const Price px = price_of(i);
+            Qty sum = 0;
+            std::uint32_t count = 0;
+            const LadderNode* prev = nullptr;
+            for (const LadderNode* n = lvl.orders.front(); n; n = n->next) {
+                if (n->prev != prev) return fail(why, "[L3] broken prev link at " + where(i));
+                if (n->qty <= 0) return fail(why, "[I2] non-positive qty at " + where(i));
+                if (n->cum_qty < 0) return fail(why, "[I8] negative cum_qty at " + where(i));
+                if (n->side != side || n->price != px) return fail(why, "[I4] misplaced at " + where(i));
+                if (prev && n->seq <= prev->seq) return fail(why, "[I5] FIFO broken at " + where(i));
+                if (index_.find(n->id) != n) return fail(why, "[I6] index mismatch at " + where(i));
+                sum += n->qty;
+                prev = n;
+                if (++count > lvl.orders.size()) return fail(why, "[L3] list longer than size");
+            }
+            if (prev != lvl.orders.back()) return fail(why, "[L3] tail mismatch at " + where(i));
+            if (count != lvl.orders.size()) return fail(why, "[L3] size mismatch at " + where(i));
+            if (sum != lvl.total_qty) return fail(why, "[I3] total_qty mismatch at " + where(i));
+            orders += count;
+        }
+        if (best != bs.best) return fail(why, "[L1] stale best index");
+        return true;
     }
 
     Price min_price_;
