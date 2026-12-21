@@ -5,7 +5,7 @@
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#52565c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></marker>
   </defs>
   <rect x="2" y="2" width="956" height="1036" rx="22" fill="#fafafa" stroke="#d9dce0" stroke-width="1.5"/>
-  <g font-family="Noto Sans CJK SC" text-anchor="middle" fill="#17191d">
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" fill="#17191d">
     <!-- Request -->
     <rect x="30" y="28" width="826" height="150" rx="16" fill="#ffffff" stroke="#d8dade" stroke-width="1.6"/>
     <text x="443" y="76" font-size="30" font-weight="700">Request</text>
@@ -14,12 +14,12 @@
     <!-- Engine -->
     <rect x="30" y="224" width="826" height="124" rx="16" fill="#ffffff" stroke="#d8dade" stroke-width="1.6"/>
     <text x="443" y="271" font-size="30" font-weight="700">MatchingEngine</text>
-    <text x="443" y="318" font-size="23" fill="#62666b">请求校验 · 业务规则 · 事件生成</text>
+    <text x="443" y="318" font-size="22" fill="#62666b">Validation · Business Rules · Event Generation</text>
     <!-- Book call and return, with separated arrows -->
     <path d="M270 357 V403" fill="none" stroke="#52565c" stroke-width="2" marker-end="url(#arrow)"/>
     <path d="M616 403 V357" fill="none" stroke="#52565c" stroke-width="2" marker-end="url(#arrow)"/>
-    <text x="270" y="435" font-size="21" fill="#62666b">调用 Book 原语</text>
-    <text x="616" y="435" font-size="21" fill="#62666b">Fill / 操作结果</text>
+    <text x="270" y="435" font-size="20" fill="#62666b">Call Book Primitives</text>
+    <text x="616" y="435" font-size="20" fill="#62666b">Fill / Operation Results</text>
     <!-- Order book -->
     <rect x="30" y="454" width="826" height="200" rx="16" fill="#ffffff" stroke="#d8dade" stroke-width="1.6"/>
     <text x="443" y="502" font-size="30" font-weight="700">Order Book</text>
@@ -27,20 +27,20 @@
     <text x="649" y="558" font-size="28" font-weight="700">LadderBook</text>
     <text x="237" y="590" font-size="22" fill="#62666b">Baseline</text>
     <text x="649" y="590" font-size="22" fill="#62666b">Optimized</text>
-    <text x="443" y="632" font-size="22" fill="#62666b">价格时间优先 · 订单簿状态维护</text>
+    <text x="443" y="632" font-size="21" fill="#62666b">Price–Time Priority · Book State Maintenance</text>
     <!-- The side connector explicitly links Engine to Listener, not Book to Listener. -->
     <path d="M857 286 H910 V787 H857" fill="none" stroke="#52565c" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
     <path d="M30 681 H856" stroke="#d8dade" stroke-width="1.5"/>
-    <text x="443" y="719" font-size="22" fill="#62666b">Engine 根据内部操作结果生成对外事件</text>
+    <text x="443" y="719" font-size="21" fill="#62666b">Engine converts internal results into external events</text>
     <!-- Listener -->
     <rect x="30" y="736" width="826" height="103" rx="16" fill="#ffffff" stroke="#d8dade" stroke-width="1.6"/>
     <text x="443" y="779" font-size="29" font-weight="700">Listener</text>
-    <text x="443" y="815" font-size="22" fill="#62666b">同步事件回调</text>
+    <text x="443" y="815" font-size="21" fill="#62666b">Synchronous Event Callbacks</text>
     <path d="M443 848 V875" fill="none" stroke="#52565c" stroke-width="2" marker-end="url(#arrow)"/>
     <!-- Event types handled by Listener -->
     <rect x="30" y="888" width="826" height="120" rx="16" fill="#ffffff" stroke="#d8dade" stroke-width="1.6"/>
     <text x="443" y="924" font-size="22" font-weight="700">Events</text>
     <g font-size="24" font-weight="700"><text x="168" y="963">Trade</text><text x="443" y="963">ExecReport</text><text x="718" y="963">BookUpdate</text></g>
-    <g font-size="19" fill="#62666b"><text x="168" y="989">成交明细</text><text x="443" y="989">订单回报</text><text x="718" y="989">盘口变化</text></g>
+    <g font-size="18" fill="#62666b"><text x="168" y="989">Trade Details</text><text x="443" y="989">Execution Reports</text><text x="718" y="989">Depth Updates</text></g>
   </g>
 </svg>
