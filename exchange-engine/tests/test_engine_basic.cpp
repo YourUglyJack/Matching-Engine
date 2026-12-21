@@ -23,7 +23,7 @@ TEST_F(EngineTest, T2_ExactFill_BookEmpty) {
 TEST_F(EngineTest, T3_TakerLarger_RemainderRests) {
     rest(1, Side::Sell, 100, 4);
     limit(2, Side::Buy, 100, 10);
-    const Order* taker = book().find(2);
+    const auto* taker = book().find(2);
     ASSERT_NE(taker, nullptr);
     EXPECT_EQ(taker->qty, 6);
     EXPECT_EQ(book().best_bid(), 100);
@@ -44,7 +44,7 @@ TEST_F(EngineTest, T5_SweepLevelsBestFirst_StopAtLimit) {
     limit(4, Side::Buy, 101, 20);
     EXPECT_EQ(keys(trades()), (std::vector<TradeKey>{{2, 4, 100, 5}, {3, 4, 101, 5}}));
     EXPECT_EQ(book().best_ask(), 102);
-    const Order* taker = book().find(4);
+    const auto* taker = book().find(4);
     ASSERT_NE(taker, nullptr);
     EXPECT_EQ(taker->qty, 10);
 }
@@ -137,7 +137,7 @@ TEST_F(RejectTest, FirstErrorWins) {
 TEST_F(RejectTest, RejectedModifyLeavesOrderUntouched) {
     modify(1, 100, 0);
     expect_reject(RejectReason::InvalidQty);
-    const Order* order = book().find(1);
+    const auto* order = book().find(1);
     ASSERT_NE(order, nullptr);
     EXPECT_EQ(order->qty, 5);
 }

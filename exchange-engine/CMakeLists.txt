@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(lob_engine VERSION 2.0.0 LANGUAGES CXX)
+project(lob_engine VERSION 3.0.0 LANGUAGES CXX)
 
 # 使用标准 C++17，禁用编译器特有的语言扩展。
 set(CMAKE_CXX_STANDARD 17)
@@ -34,8 +34,8 @@ endif()
 # 把订单簿做成库，file_driver / fuzz_compare / tests 都链接它，逻辑只有一份。
 add_library(lob_core
     "src/book/map_book.cpp"
-    "src/engine/matching_engine.cpp"
     "src/driver/command_runner.cpp"
+    "src/flow/flow_generator.cpp"
 )
 
 target_include_directories(lob_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")

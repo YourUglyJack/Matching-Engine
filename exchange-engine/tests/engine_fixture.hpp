@@ -66,7 +66,7 @@ protected:
         listener.clear();
     }
 
-    const OrderBook& book(SymbolId sym = AAA) const {
+    const MatchingEngine::book_type& book(SymbolId sym = AAA) const {
         return *engine.book(sym);
     }
 

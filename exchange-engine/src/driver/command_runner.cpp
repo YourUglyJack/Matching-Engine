@@ -219,7 +219,7 @@ private:
         if (t.size() != 2 && t.size() != 3) return "usage: PRINT <sym> [depth]";
         const auto s = sym(t[1]);
         if (!s) return "unknown symbol '" + t[1] + "'";
-        std::size_t depth = OrderBook::kAllLevels;
+        std::size_t depth = kAllLevels;
         if (t.size() == 3) {
             const auto d = parse_int<std::size_t>(t[2]);
             if (!d || *d == 0) return "bad depth";
